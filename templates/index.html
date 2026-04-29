@@ -1,48 +1,83 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>House Price Predictor</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Select2 CSS for searchable dropdown -->
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 </head>
 <body>
 
 <div class="container">
     <h1>🏠 House Price Prediction</h1>
 
-    <form method="POST">
+    <form method="POST" id="predict-form" onsubmit="showLoading()">
 
-        <label>Area (sq ft)</label>
-        <input type="number" name="area" value="{{ form_data.area }}" required>
+        <div class="form-group">
+            <label>Area (sq ft)</label>
+            <input type="number" name="area" value="{{ form_data.area }}" required min="100">
+        </div>
 
-        <label>No. of Bedrooms</label>
-        <input type="number" name="bedrooms" value="{{ form_data.bedrooms }}" required>
+        <div class="form-group">
+            <label>No. of Bedrooms</label>
+            <input type="number" name="bedrooms" value="{{ form_data.bedrooms }}" required min="1" max="20">
+        </div>
 
-        <label>Car Parking (0 or 1)</label>
-        <input type="number" name="car_parking" value="{{ form_data.car_parking }}" min="0" max="1" required>
+        <div class="form-group">
+            <label>Car Parking (0 or 1)</label>
+            <input type="text" name="car_parking" class="binary-input" value="{{ form_data.car_parking }}" required autocomplete="off">
+            <span class="error-message"></span>
+        </div>
 
-        <label>24X7 Security (0 or 1)</label>
-        <input type="number" name="security" value="{{ form_data.security }}" min="0" max="1" required>
+        <div class="form-group">
+            <label>24X7 Security (0 or 1)</label>
+            <input type="text" name="security" class="binary-input" value="{{ form_data.security }}" required autocomplete="off">
+            <span class="error-message"></span>
+        </div>
 
-        <label>Resale (0 or 1)</label>
-        <input type="number" name="resale" value="{{ form_data.resale }}" min="0" max="1" required>
+        <div class="form-group">
+            <label>Resale (0 or 1)</label>
+            <input type="text" name="resale" class="binary-input" value="{{ form_data.resale }}" required autocomplete="off">
+            <span class="error-message"></span>
+        </div>
 
-        <label>Lift Available (0 or 1)</label>
-        <input type="number" name="lift" value="{{ form_data.lift }}" min="0" max="1" required>
+        <div class="form-group">
+            <label>Lift Available (0 or 1)</label>
+            <input type="text" name="lift" class="binary-input" value="{{ form_data.lift }}" required autocomplete="off">
+            <span class="error-message"></span>
+        </div>
 
-        <label>Location</label>
-        <input type="text" name="location" value="{{ form_data.location }}" required>
+        <div class="form-group">
+            <label>Location</label>
+            <select name="location" id="location-select" required style="width: 100%;">
+                <option value="">Select a Neighborhood</option>
+                {% for loc in locations %}
+                    <option value="{{ loc }}" {% if form_data.location == loc %}selected{% endif %}>{{ loc }}</option>
+                {% endfor %}
+            </select>
+        </div>
 
-        <label>Furnishing</label>
-        <select name="furnishing" required>
-            <option value="">Select</option>
-            <option value="Furnished" {% if form_data.furnishing == "Furnished" %}selected{% endif %}>Furnished</option>
-            <option value="Unfurnished" {% if form_data.furnishing == "Unfurnished" %}selected{% endif %}>Unfurnished</option>
-        </select>
+        <div class="form-group">
+            <label>Furnishing</label>
+            <select name="furnishing" required>
+                <option value="">Select</option>
+                <option value="Furnished" {% if form_data.furnishing == "Furnished" %}selected{% endif %}>Furnished</option>
+                <option value="Unfurnished" {% if form_data.furnishing == "Unfurnished" %}selected{% endif %}>Unfurnished</option>
+            </select>
+        </div>
 
-        <button type="submit">Predict Price</button>
-        <a href="/" style="text-decoration: none;">
-            <button type="button">Clear</button>
-        </a>
+        <div class="button-group">
+            <button type="submit" id="submit-btn">
+                <span id="btn-text">Predict Price</span>
+                <span id="btn-spinner" class="spinner" style="display: none;"></span>
+            </button>
+            <a href="/" style="text-decoration: none; display: flex; flex: 1;">
+                <button type="button" style="width: 100%;">Clear</button>
+            </a>
+        </div>
 
     </form>
 
@@ -58,6 +93,56 @@
         {% endif %}
     {% endif %}
 </div>
+
+<!-- jQuery and Select2 JS for searchable dropdown -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script>
+$(document).ready(function() {
+    $('#location-select').select2({
+        placeholder: "Search for a Neighborhood",
+        allowClear: true
+    });
+});
+
+document.querySelectorAll('.binary-input').forEach(input => {
+    input.addEventListener('input', function(e) {
+        let value = this.value;
+        const errorSpan = this.nextElementSibling;
+        
+        if (/[^01]/.test(value)) {
+            value = value.replace(/[^01]/g, '');
+            errorSpan.innerText = "Only '0' or '1' is allowed.";
+            errorSpan.style.opacity = '1';
+        } else {
+            errorSpan.innerText = "";
+        }
+        
+        if (value.length > 1) {
+            value = value.substring(0, 1);
+            errorSpan.innerText = "Only a single digit ('0' or '1') is allowed.";
+            errorSpan.style.opacity = '1';
+        }
+        
+        this.value = value;
+        
+        if(errorSpan.innerText !== "") {
+            clearTimeout(this.errorTimeout);
+            this.errorTimeout = setTimeout(() => {
+                errorSpan.style.opacity = '0';
+                setTimeout(() => { errorSpan.innerText = ""; }, 300);
+            }, 3000);
+        }
+    });
+});
+
+function showLoading() {
+    document.getElementById('btn-text').style.display = 'none';
+    document.getElementById('btn-spinner').style.display = 'inline-block';
+    document.getElementById('submit-btn').style.opacity = '0.7';
+    document.getElementById('submit-btn').style.cursor = 'not-allowed';
+}
+</script>
 
 </body>
 </html>

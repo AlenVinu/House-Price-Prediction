@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}HomeLens{% endblock %} — Bangalore Property Intelligence</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar" id="navbar">
+    <div class="nav-inner">
+        <a href="/" class="nav-logo">🏠 HomeLens</a>
+        <ul class="nav-links">
+            <li><a href="/" class="nav-link {% if request.path == '/' %}active{% endif %}">Dashboard</a></li>
+            <li><a href="/predict" class="nav-link {% if request.path == '/predict' %}active{% endif %}">Predictor</a></li>
+            <li><a href="/about" class="nav-link {% if request.path == '/about' %}active{% endif %}">About</a></li>
+        </ul>
+        <a href="/predict" class="nav-cta">Get Estimate</a>
+        <button class="hamburger" id="hamburger" onclick="toggleMenu()">&#9776;</button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+        <a href="/">Dashboard</a>
+        <a href="/predict">Predictor</a>
+        <a href="/about">About</a>
+        <a href="/predict" class="mobile-cta">Get Estimate</a>
+    </div>
+</nav>
+
+<!-- PAGE CONTENT -->
+<main class="main-content">
+    {% block content %}{% endblock %}
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <span class="footer-logo">🏠 HomeLens</span>
+            <p class="footer-tagline">Bangalore Property Intelligence, Powered by AI.</p>
+        </div>
+        <div class="footer-links">
+            <div class="footer-col">
+                <h4>Navigate</h4>
+                <a href="/">Dashboard</a>
+                <a href="/predict">Price Predictor</a>
+                <a href="/about">About</a>
+            </div>
+            <div class="footer-col">
+                <h4>Project</h4>
+                <a href="/about">Developer</a>
+                <a href="/about">Tech Stack</a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>Developed by <strong>Alen Vinu</strong> (25MDTS07) &nbsp;·&nbsp; © 2025 HomeLens</p>
+    </div>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<script>
+    // Sticky navbar
+    window.addEventListener('scroll', () => {
+        const nav = document.getElementById('navbar');
+        nav.classList.toggle('scrolled', window.scrollY > 20);
+    });
+    function toggleMenu() {
+        document.getElementById('mobile-menu').classList.toggle('open');
+    }
+</script>
+{% block scripts %}{% endblock %}
+
+</body>
+</html>

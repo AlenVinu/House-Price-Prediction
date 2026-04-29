@@ -1,0 +1,408 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+
+{% block content %}
+
+<section class="about-hero">
+    <div class="about-hero-inner">
+        <span class="hero-badge">About This Project</span>
+        <h1>HomeLens — Bangalore Property Intelligence</h1>
+        <p>A machine learning–powered web application that predicts residential property prices across Bangalore, India.</p>
+    </div>
+</section>
+
+<!-- SYNOPSIS SECTION -->
+<section class="synopsis-section">
+    <div class="synopsis-inner">
+        <div class="synopsis-label">📄 Project Synopsis</div>
+        <blockquote class="synopsis-quote">
+            "This project is a machine learning–powered web application designed to predict the market price of residential properties in Bangalore, India."
+        </blockquote>
+        <div class="synopsis-body">
+            <p>
+                The real estate market in India — especially in a rapidly growing metro like Bangalore — is complex, opaque, and difficult for buyers and sellers to navigate without expert knowledge. Prices vary dramatically based on location, size, amenities, and furnishing status, making it nearly impossible for an average person to assess whether a listed property is fairly priced.
+            </p>
+            <p>
+                <strong>HomeLens</strong> addresses this problem by leveraging a supervised machine learning model trained on thousands of real-world property listings. The system takes key inputs — such as area (sq ft), number of bedrooms, location, availability of car parking, security, lift, and furnishing status — and outputs an estimated market price in Indian Rupees, instantly.
+            </p>
+            <p>
+                The project is built as an end-to-end pipeline: raw data is cleaned and pre-processed using Pandas, categorical features like location are encoded using Scikit-learn's <code>OneHotEncoder</code>, numerical features are normalized with <code>StandardScaler</code>, and a <strong>Linear Regression</strong> model is trained and serialized. The trained model is then served through a <strong>Flask</strong> web application with a polished, multi-page user interface inspired by modern design principles.
+            </p>
+            <p>
+                Beyond prediction, HomeLens also provides a <strong>real-time Market Dashboard</strong> populated directly from the dataset, offering insights into average prices per neighborhood, listing volume, bedroom distribution, and price range breakdowns — turning a simple prediction tool into a lightweight property intelligence platform.
+            </p>
+        </div>
+        <div class="synopsis-meta-row">
+            <div class="synopsis-meta-item"><span class="meta-icon">👤</span><span>Developed by <strong>Alen Vinu</strong> (25MDTS07)</span></div>
+            <div class="synopsis-meta-item"><span class="meta-icon">📍</span><span>Domain: <strong>Real Estate &amp; Data Science</strong></span></div>
+            <div class="synopsis-meta-item"><span class="meta-icon">🧠</span><span>Model: <strong>Linear Regression (Scikit-learn)</strong></span></div>
+            <div class="synopsis-meta-item"><span class="meta-icon">🗄️</span><span>Data: <strong>Bangalore Housing Dataset</strong></span></div>
+        </div>
+    </div>
+</section>
+
+<!-- SYSTEM FLOW DIAGRAM -->
+<section class="flow-section">
+    <div class="flow-inner">
+        <div class="synopsis-label">🔁 System Flow Diagram</div>
+        <h2 class="how-title">How the System Works End-to-End</h2>
+        <p class="how-subtitle">From user input in the browser to an AI-generated price estimate — every step visualized.</p>
+
+        <div class="flow-diagram">
+
+            <!-- Row 1: User + Arrow + Flask -->
+            <div class="flow-row">
+                <div class="flow-node node-user">
+                    <div class="node-icon">🧑‍💻</div>
+                    <div class="node-title">User (Browser)</div>
+                    <div class="node-desc">Fills in the form<br>(Area, Bedrooms, Location…)</div>
+                </div>
+                <div class="flow-arrow">
+                    <div class="arrow-line"></div>
+                    <div class="arrow-label">HTTP POST<br>/predict</div>
+                    <div class="arrow-head">→</div>
+                </div>
+                <div class="flow-node node-flask">
+                    <div class="node-icon">🌶️</div>
+                    <div class="node-title">Flask Server</div>
+                    <div class="node-desc">Receives request,<br>reads form fields</div>
+                </div>
+                <div class="flow-arrow">
+                    <div class="arrow-line"></div>
+                    <div class="arrow-label">calls Python</div>
+                    <div class="arrow-head">→</div>
+                </div>
+                <div class="flow-node node-validation">
+                    <div class="node-icon">✅</div>
+                    <div class="node-title">Input Validation</div>
+                    <div class="node-desc">Checks binary fields,<br>area / bedroom ratio</div>
+                </div>
+            </div>
+
+            <!-- Down arrow -->
+            <div class="flow-down-row">
+                <div class="flow-spacer"></div>
+                <div class="flow-spacer"></div>
+                <div class="flow-spacer"></div>
+                <div class="flow-spacer"></div>
+                <div class="flow-down">
+                    <div class="down-line"></div>
+                    <div class="down-label">valid ✓</div>
+                    <div class="down-head">↓</div>
+                </div>
+            </div>
+
+            <!-- Row 2 (right to left): DataFrame + Arrow + Preprocessor + Arrow + Model -->
+            <div class="flow-row flow-row-reverse">
+                <div class="flow-node node-model">
+                    <div class="node-icon">🤖</div>
+                    <div class="node-title">Linear Regression</div>
+                    <div class="node-desc">Predicts price<br>(in Lakhs)</div>
+                </div>
+                <div class="flow-arrow flow-arrow-left">
+                    <div class="arrow-head-left">←</div>
+                    <div class="arrow-line"></div>
+                    <div class="arrow-label">transformed<br>feature matrix</div>
+                </div>
+                <div class="flow-node node-preprocess">
+                    <div class="node-icon">⚙️</div>
+                    <div class="node-title">Preprocessor</div>
+                    <div class="node-desc">StandardScaler<br>+ OneHotEncoder</div>
+                </div>
+                <div class="flow-arrow flow-arrow-left">
+                    <div class="arrow-head-left">←</div>
+                    <div class="arrow-line"></div>
+                    <div class="arrow-label">Pandas<br>DataFrame</div>
+                </div>
+                <div class="flow-node node-df">
+                    <div class="node-icon">🐼</div>
+                    <div class="node-title">DataFrame Assembly</div>
+                    <div class="node-desc">Builds input row<br>matching training schema</div>
+                </div>
+            </div>
+
+            <!-- Down arrow -->
+            <div class="flow-down-row">
+                <div class="flow-down">
+                    <div class="down-line"></div>
+                    <div class="down-label">prediction (Lakhs)</div>
+                    <div class="down-head">↓</div>
+                </div>
+                <div class="flow-spacer"></div>
+                <div class="flow-spacer"></div>
+                <div class="flow-spacer"></div>
+                <div class="flow-spacer"></div>
+            </div>
+
+            <!-- Row 3: Convert + Arrow + Flask Response + Arrow + User Result -->
+            <div class="flow-row">
+                <div class="flow-node node-convert">
+                    <div class="node-icon">💱</div>
+                    <div class="node-title">Unit Conversion</div>
+                    <div class="node-desc">Lakhs × 100,000<br>= Rupees (₹)</div>
+                </div>
+                <div class="flow-arrow">
+                    <div class="arrow-line"></div>
+                    <div class="arrow-label">₹ value</div>
+                    <div class="arrow-head">→</div>
+                </div>
+                <div class="flow-node node-flask">
+                    <div class="node-icon">🌶️</div>
+                    <div class="node-title">Flask Response</div>
+                    <div class="node-desc">Renders result<br>into HTML template</div>
+                </div>
+                <div class="flow-arrow">
+                    <div class="arrow-line"></div>
+                    <div class="arrow-label">HTTP 200<br>HTML page</div>
+                    <div class="arrow-head">→</div>
+                </div>
+                <div class="flow-node node-result">
+                    <div class="node-icon">💰</div>
+                    <div class="node-title">Result Displayed</div>
+                    <div class="node-desc">Estimated Price<br>shown to user</div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Error path note -->
+        <div class="flow-note">
+            <span class="flow-note-icon">⚠️</span>
+            <span>If validation fails at any step, Flask returns an error message directly to the user without calling the ML model.</span>
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WAS MADE (TECHNICAL) -->
+<section class="how-section">
+    <div class="how-inner">
+        <div class="synopsis-label">⚙️ How It Was Made — Technical Breakdown</div>
+        <h2 class="how-title">From Raw Data to Deployed Prediction</h2>
+        <p class="how-subtitle">A step-by-step walkthrough of the entire engineering pipeline behind HomeLens.</p>
+
+        <div class="pipeline">
+
+            <!-- Step 1 -->
+            <div class="pipeline-step">
+                <div class="step-number">01</div>
+                <div class="step-content">
+                    <h3>Data Collection &amp; Loading</h3>
+                    <p>The project uses a real-world <strong>Bangalore Housing Dataset</strong> (<code>dataset.csv</code>) containing over 6,200 property listings. Each row represents a single listing with 40+ columns including Price, Area, Location, number of bedrooms, and binary flags for amenities like Swimming Pool, Gymnasium, Car Parking, Security, and Lift.</p>
+                    <div class="code-block">
+                        <span class="code-comment"># Load and strip whitespace from column names</span><br>
+                        df = pd.read_csv("dataset.csv")<br>
+                        df.columns = df.columns.str.strip()
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="pipeline-step">
+                <div class="step-number">02</div>
+                <div class="step-content">
+                    <h3>Feature Engineering</h3>
+                    <p>Since the raw dataset stores furnishing information as individual binary columns (e.g., <code>Sofa</code>, <code>DiningTable</code>), a synthetic <strong>FurnishedStatus</strong> feature was engineered: if a property has a sofa <em>or</em> a dining table, it is considered Furnished (1), otherwise Unfurnished (0). This reduces noise and consolidates related features.</p>
+                    <div class="code-block">
+                        <span class="code-comment"># Create FurnishedStatus from component columns</span><br>
+                        df["FurnishedStatus"] = ((df["Sofa"] == 1) | (df["DiningTable"] == 1)).astype(int)
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="pipeline-step">
+                <div class="step-number">03</div>
+                <div class="step-content">
+                    <h3>Data Cleaning &amp; Outlier Removal</h3>
+                    <p>The dataset was cleaned by dropping null values and duplicate rows. To prevent extreme outliers from skewing the model, entries above the <strong>99th percentile</strong> for both Price and Area were removed. The target variable (Price) was converted from absolute Rupees to <strong>Lakhs</strong> to keep the regression coefficients at a manageable scale.</p>
+                    <div class="code-block">
+                        <span class="code-comment"># Remove statistical outliers</span><br>
+                        df = df[df["Price"] &lt; df["Price"].quantile(0.99)]<br>
+                        df = df[df["Area"] &lt; df["Area"].quantile(0.99)]<br>
+                        <span class="code-comment"># Convert to Lakhs</span><br>
+                        df["Price"] = df["Price"] / 100000
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="pipeline-step">
+                <div class="step-number">04</div>
+                <div class="step-content">
+                    <h3>Preprocessing Pipeline</h3>
+                    <p>A Scikit-learn <code>ColumnTransformer</code> was used to apply different preprocessing steps to different column types simultaneously — keeping the logic clean and reproducible. <strong>Numerical features</strong> (Area, Bedrooms, etc.) were scaled using <code>StandardScaler</code> to zero mean and unit variance. The <strong>categorical feature</strong> (Location) was one-hot encoded with <code>OneHotEncoder(handle_unknown="ignore")</code> so unseen locations at prediction time don't cause errors.</p>
+                    <div class="code-block">
+                        <span class="code-comment"># Build the preprocessing transformer</span><br>
+                        preprocessor = ColumnTransformer(transformers=[<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;("num", StandardScaler(), numeric_features),<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;("cat", OneHotEncoder(handle_unknown="ignore"), ["Location"])<br>
+                        ])
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="pipeline-step">
+                <div class="step-number">05</div>
+                <div class="step-content">
+                    <h3>Model Training &amp; Evaluation</h3>
+                    <p>The preprocessor and model were chained together using a Scikit-learn <code>Pipeline</code>, ensuring that training and inference always pass through identical transformations — preventing data leakage. The data was split <strong>80% training / 20% testing</strong>. A <strong>Linear Regression</strong> model was trained and evaluated using R², MAE, and RMSE.</p>
+                    <div class="code-block">
+                        <span class="code-comment"># Full pipeline: preprocessing + model</span><br>
+                        pipeline = Pipeline(steps=[<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;("preprocessor", preprocessor),<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;("model", LinearRegression())<br>
+                        ])<br>
+                        pipeline.fit(X_train, y_train)
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 6 -->
+            <div class="pipeline-step">
+                <div class="step-number">06</div>
+                <div class="step-content">
+                    <h3>Model Serialization</h3>
+                    <p>Once trained, the entire pipeline (including fitted preprocessor weights and model coefficients) was serialized to disk as <code>model.pkl</code> using Python's <code>pickle</code> module. This means the web application simply loads the file at startup — no re-training is needed on every request.</p>
+                    <div class="code-block">
+                        <span class="code-comment"># Save and reload the full pipeline</span><br>
+                        with open("model.pkl", "wb") as f:<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;pickle.dump(pipeline, f)
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 7 -->
+            <div class="pipeline-step">
+                <div class="step-number">07</div>
+                <div class="step-content">
+                    <h3>Flask Web Application</h3>
+                    <p>The prediction model was deployed using <strong>Flask</strong>, a lightweight Python web framework. The app exposes three routes: <code>/</code> (Dashboard), <code>/predict</code> (Predictor form), and <code>/about</code> (this page). On a POST request to <code>/predict</code>, user inputs are assembled into a Pandas DataFrame matching the model's training schema, passed through the pipeline, and the output (in Lakhs) is converted back to Rupees for display.</p>
+                    <div class="code-block">
+                        <span class="code-comment"># Predict from user input</span><br>
+                        input_df = pd.DataFrame([{ "Area": area, "Location": location, ... }])<br>
+                        prediction_lakhs = model.predict(input_df)[0]<br>
+                        price_rupees = round(prediction_lakhs * 100000, 2)
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 8 -->
+            <div class="pipeline-step last-step">
+                <div class="step-number">08</div>
+                <div class="step-content">
+                    <h3>Frontend &amp; UI</h3>
+                    <p>The frontend is built with <strong>HTML, CSS, and JavaScript</strong> using Jinja2 templating. A shared <code>base.html</code> layout provides the sticky navigation bar and footer. The UI follows an Apple-inspired design system — minimal, white background, Inter typeface, pill-shaped buttons, and subtle shadows. Client-side validation enforces binary field constraints in real time. <strong>Select2</strong> is used for the searchable location dropdown, and a spinner animation provides loading feedback on form submission.</p>
+                    <div class="step-tags">
+                        <span class="tag-pill">Jinja2 Templates</span>
+                        <span class="tag-pill">CSS Custom Properties</span>
+                        <span class="tag-pill">Select2</span>
+                        <span class="tag-pill">JS Validation</span>
+                        <span class="tag-pill">Responsive Design</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="about-grid">
+
+        <!-- Developer Card -->
+        <div class="about-card developer-card">
+            <div class="dev-avatar">AV</div>
+            <h2>Alen Vinu</h2>
+            <p class="dev-id">Student ID: <strong>25MDTS07</strong></p>
+            <p class="dev-bio">Passionate developer and data science student building real-world machine learning applications that turn raw datasets into actionable insights.</p>
+            <div class="dev-tags">
+                <span class="tag-pill">Machine Learning</span>
+                <span class="tag-pill">Python</span>
+                <span class="tag-pill">Flask</span>
+                <span class="tag-pill">Data Science</span>
+            </div>
+        </div>
+
+        <!-- Project Card -->
+        <div class="about-card">
+            <h3>📌 Project Overview</h3>
+            <p>HomeLens is an end-to-end machine learning project that trains a regression model on real-world Bangalore housing data and deploys it as an interactive web application. Users can input property details and receive an instant, AI-powered price estimate.</p>
+
+            <h3 style="margin-top:28px;">🎯 Objective</h3>
+            <p>To predict residential house prices in Bangalore, India, by applying data pre-processing, feature engineering, and a supervised learning pipeline — then serve predictions via a polished web interface.</p>
+        </div>
+
+        <!-- Tech Stack Card -->
+        <div class="about-card tech-card">
+            <h3>🛠 Tech Stack</h3>
+            <div class="tech-stack">
+                <div class="tech-item">
+                    <span class="tech-icon">🐍</span>
+                    <div>
+                        <div class="tech-name">Python 3</div>
+                        <div class="tech-desc">Core programming language</div>
+                    </div>
+                </div>
+                <div class="tech-item">
+                    <span class="tech-icon">🌶️</span>
+                    <div>
+                        <div class="tech-name">Flask</div>
+                        <div class="tech-desc">Web framework & routing</div>
+                    </div>
+                </div>
+                <div class="tech-item">
+                    <span class="tech-icon">🤖</span>
+                    <div>
+                        <div class="tech-name">Scikit-learn</div>
+                        <div class="tech-desc">ML pipeline & Linear Regression</div>
+                    </div>
+                </div>
+                <div class="tech-item">
+                    <span class="tech-icon">🐼</span>
+                    <div>
+                        <div class="tech-name">Pandas & NumPy</div>
+                        <div class="tech-desc">Data processing & analysis</div>
+                    </div>
+                </div>
+                <div class="tech-item">
+                    <span class="tech-icon">🎨</span>
+                    <div>
+                        <div class="tech-name">HTML / CSS / JS</div>
+                        <div class="tech-desc">Frontend interface</div>
+                    </div>
+                </div>
+                <div class="tech-item">
+                    <span class="tech-icon">🔍</span>
+                    <div>
+                        <div class="tech-name">Select2</div>
+                        <div class="tech-desc">Searchable location dropdown</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Model Card -->
+        <div class="about-card">
+            <h3>🧠 Model Details</h3>
+            <div class="model-detail-row"><span>Algorithm</span><strong>Linear Regression</strong></div>
+            <div class="model-detail-row"><span>Preprocessing</span><strong>StandardScaler + OneHotEncoder</strong></div>
+            <div class="model-detail-row"><span>Pipeline</span><strong>Scikit-learn Pipeline</strong></div>
+            <div class="model-detail-row"><span>Dataset</span><strong>Bangalore Housing Data</strong></div>
+            <div class="model-detail-row"><span>Train Split</span><strong>80% Train / 20% Test</strong></div>
+            <div class="model-detail-row"><span>Serialization</span><strong>Pickle (.pkl)</strong></div>
+        </div>
+
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-banner">
+    <div class="cta-inner">
+        <h2>Want to see the model in action?</h2>
+        <p>Try predicting the price of a Bangalore property right now.</p>
+        <a href="/predict" class="btn-primary btn-large">Open Predictor →</a>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,98 @@
+    {% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-inner">
+        <span class="hero-badge">Bangalore Property Intelligence</span>
+        <h1 class="hero-title">Find the <span class="hero-accent">True Value</span><br>of Any Home</h1>
+        <p class="hero-sub">AI-powered price predictions built on thousands of real Bangalore listings. Instant. Accurate. Free.</p>
+        <div class="hero-actions">
+            <a href="/predict" class="btn-primary">Get My Estimate →</a>
+            <a href="#stats" class="btn-ghost">Explore Data</a>
+        </div>
+    </div>
+</section>
+
+<!-- STAT CARDS -->
+<section class="section" id="stats">
+    <div class="section-header">
+        <h2>Market at a Glance</h2>
+        <p>Real-time stats from {{ stats.total_listings }} listings across Bangalore</p>
+    </div>
+    <div class="stat-grid">
+        <div class="stat-card">
+            <div class="stat-icon">📋</div>
+            <div class="stat-value">{{ "{:,}".format(stats.total_listings) }}</div>
+            <div class="stat-label">Total Listings</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <div class="stat-value">₹{{ stats.avg_price }}L</div>
+            <div class="stat-label">Average Price</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">⬇️</div>
+            <div class="stat-value">₹{{ stats.min_price }}L</div>
+            <div class="stat-label">Lowest Listing</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">⬆️</div>
+            <div class="stat-value">₹{{ stats.max_price }}L</div>
+            <div class="stat-label">Highest Listing</div>
+        </div>
+    </div>
+</section>
+
+<!-- TOP LOCATION CARDS -->
+<section class="section section-alt">
+    <div class="section-header">
+        <h2>Top Neighborhoods</h2>
+        <p>Average asking price in the most sought-after areas</p>
+    </div>
+    <div class="location-grid">
+        {% for card in stats.location_cards %}
+        <div class="location-card">
+            <div class="location-card-top">
+                <span class="location-pin">📍</span>
+                <h3 class="location-name">{{ card.Location }}</h3>
+            </div>
+            <div class="location-price">₹{{ card.avg_price_lakhs }}L</div>
+            <div class="location-meta">Avg. price &nbsp;·&nbsp; {{ "{:,}".format(card.count) }} listings</div>
+            <a href="/predict" class="location-cta">Predict here →</a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- BEDROOM DISTRIBUTION -->
+<section class="section">
+    <div class="section-header">
+        <h2>Listings by Bedroom Count</h2>
+        <p>What types of homes are most common?</p>
+    </div>
+    <div class="bar-chart-wrap">
+        {% for bar in stats.bedroom_dist %}
+        <div class="bar-row">
+            <span class="bar-label">{{ bar.bhk }} BHK</span>
+            <div class="bar-track">
+                <div class="bar-fill" style="width: {{ bar.pct }}%"></div>
+            </div>
+            <span class="bar-count">{{ "{:,}".format(bar.count) }}</span>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+    <div class="cta-inner">
+        <h2>Ready to predict your property's price?</h2>
+        <p>Enter a few details and our AI model will estimate the market value instantly.</p>
+        <a href="/predict" class="btn-primary btn-large">Go to Predictor →</a>
+    </div>
+</section>
+
+{% endblock %}
